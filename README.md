@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/TheBilalButt"><img src="https://img.shields.io/badge/AUTHOR-TheBilalButt-161b22?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" /></a>
   <a href="https://bilalbutt.tech/"><img src="https://img.shields.io/badge/PORTFOLIO-bilalbutt.tech-e50914?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <img src="https://img.shields.io/badge/CURRICULUM-LAB_01_TO_12-00c853?style=for-the-badge" alt="Curriculum" />
+  <img src="https://img.shields.io/badge/CURRICULUM-LAB_01_TO_13-00c853?style=for-the-badge" alt="Curriculum" />
   <img src="https://img.shields.io/badge/STACK-OPENCV_/_PYTHON-007acc?style=for-the-badge&logo=python&logoColor=white" alt="Stack" />
 </p>
 
@@ -44,6 +44,7 @@ It covers foundational spatial domain filtering, edge detection and boundary loc
 | **Lab 10** | Model Training & Comparative ML Regression | 6 Regression Models (OLS, Decision Tree, Random Forest, XGBoost, KNN, MLP) | California Housing Dataset | [Launch Colab](https://colab.research.google.com/github/TheBilalButt/Computer-Vision-Labs/blob/main/Lab-10-Model-Training/Lab10_Model_Training.ipynb) |
 | **Lab 11** | Student Week | None | None | [View Folder](Lab-11-Student-Week/) |
 | **Lab 12** | CNN Feature Visualization & Parameter Audit | 5 Custom 3×3 Filters, ReLU, Max/Avg Pooling, Model A vs Model B Audit | High-Contrast Architectural Facade | [Launch Colab](https://colab.research.google.com/github/TheBilalButt/Computer-Vision-Labs/blob/main/Lab-12-CNN-Feature-Visualization/Lab12_CNN_Feature_Visualization.ipynb) |
+| **Lab 13** | Vision Transformer (ViT) vs. CNN | 3-Layer CNN vs Mini-ViT (4×4 Patches, 2 Heads), 4×4 Patch Shuffling, Self-Attention | CIFAR-10 (4-Class) & Anime Sample | [Launch Colab](https://colab.research.google.com/github/TheBilalButt/Computer-Vision-Labs/blob/main/Lab-13-ViT-vs-CNN/Lab13_ViT_vs_CNN.ipynb) |
 
 <br />
 
@@ -170,6 +171,16 @@ Computer-Vision-Labs/
 │       ├── part1_layman_relu_pooling_explainer.png
 │       ├── part2_parameter_comparison_chart.png
 │       └── part2_model_summaries.txt
+├── Lab-13-ViT-vs-CNN/
+│   ├── Lab13_ViT_vs_CNN.ipynb
+│   ├── lab13_vit_vs_cnn.py
+│   ├── anime_sample.png
+│   ├── README.md
+│   └── visualizations/
+│       ├── part1_anime_patch_shuffling_explainer.png
+│       ├── part1_cifar10_original_vs_shuffled.png
+│       ├── part1_training_and_accuracy_comparison.png
+│       └── results_summary.json
 └── README.md
 ```
 

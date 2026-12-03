@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "d1": 4,
+  "d2": 2,
+  "cnn": {
+    "params": 27684,
+    "train_time_sec": 4.03,
+    "orig_acc": 75.0,
+    "shuf_acc": 51.4,
+    "drop": 23.6
+  },
+  "vit": {
+    "params": 20964,
+    "train_time_sec": 15.19,
+    "orig_acc": 66.2,
+    "shuf_acc": 63.0,
+    "drop": 3.2
+  }
+}
