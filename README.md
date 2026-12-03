@@ -102,6 +102,10 @@ It covers foundational spatial domain filtering, edge detection and boundary loc
 - **Folder:** [`Lab-12-CNN-Feature-Visualization/`](Lab-12-CNN-Feature-Visualization/)
 - Visual inspection pipeline applying five custom 3×3 kernels (Sobel-X, Sobel-Y, Sharpen, Gaussian Blur, Emboss) across four sequential stages (Raw Conv, Post-ReLU, MaxPool, AvgPool), manual parameter count audit of Model A (3×3) vs Model B (5×5) verified with TensorFlow `model.summary()`, and critical analysis.
 
+### Lab 13: Vision Transformer (ViT) vs. CNN — Inductive Bias & Patch Shuffling
+- **Folder:** [`Lab-13-ViT-vs-CNN/`](Lab-13-ViT-vs-CNN/)
+- Head-to-head PyTorch benchmark comparing a 3-layer Standard CNN (`27,684` params) and a Mini-ViT (`20,964` params; `4×4` patches, `D=32`, `2` blocks, `2` heads) trained from scratch on a 4-class CIFAR-10 subset (`seed=42`, Roll No. `42`), evaluated on Original vs. `4×4` Patch-Shuffled test sets (`75.00% → 51.40%` vs. `66.20% → 63.00%`), paired with anime visual explainers and analytical self-attention traces.
+
 <br />
 
 ## Architecture and Structure.
