@@ -1,52 +1,40 @@
-# Lab 14 / Finding ulcers under glare
+# Lab 14: Multi-Scale Ulcer Detection Under Specular Reflections
 
-**[Try the overlap simulator](explore.html)** · [Run the experiment](#reproduce) · [Explore the assessment questions](#three-design-decisions)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TheBilalButt/Computer-Vision-Labs/blob/main/lab%2014/Lab14_Ulcer_Detection.ipynb)
 
-Can a detector separate two nearby targets while ignoring a bright reflection? This short CPU experiment uses synthetic grayscale scenes. The colors below show intensity. The bright spot on the right is simulated glare.
+**Author:** Muhammad Bilal Butt  
+**Roll Number:** `42`
 
-![Reference and predicted boxes, precision versus recall and the effect of the decision margin](benchmark.svg)
+---
 
-**0.458 AP at IoU 0.50** across 24 held-out synthetic frames with 48 targets. This is a teaching exercise with repeated layouts and simple shapes. It provides no evidence of clinical performance.
+## What This Lab Is About
 
-## Try it in a minute
+A bright reflection can look like an ulcer, and two nearby ulcers can overlap enough for a detector to discard one. This lab explores both problems with a sliding-window SVM on synthetic images.
 
-Download [explore.html](explore.html) and open it locally. GitHub displays the source. No installation or network connection is needed.
+## Run in Google Colab
 
-1. Keep the separation at 35 pixels and the threshold at 0.50.
-2. Predict what happens when you raise the threshold to 0.70.
+Click **Open in Colab** and select **Runtime → Run all**. The notebook generates its own images and runs on CPU.
 
-<details><summary>Reveal the calculation</summary>
+In the last cell, leave the separation at **35 pixels** and move the NMS threshold from **0.50** to **0.70**. The dashed orange box becomes solid when both detections survive.
 
-The intersection is 95 pixels wide and the union spans 165 pixels. IoU is 95/165 = 0.576. At 0.50 the lower-scoring box disappears. At 0.70 both survive. The simulator uses illustrative scores independent of the SVM.
+## Detection Pipeline
 
-</details>
+| Step | Method |
+|---|---|
+| Generate images | 50 training frames and 24 test frames, seed 14 |
+| Extract features | HOG for edges and LBP for texture |
+| Detect candidates | Linear SVM with 20 × 20 and 36 × 36 windows |
+| Remove duplicates | Greedy non-maximum suppression at IoU 0.40 |
 
-## Reproduce
+## Results
 
-From this directory with Python 3.11, run
+![Reference boxes, SVM predictions, precision-recall curve and threshold sweep](benchmark.svg)
 
-```sh
-python -m pip install numpy matplotlib scikit-learn opencv-python
-python benchmark.py
-```
+The detector achieved **0.458 AP at IoU 0.50** across 48 synthetic targets. The bright spot on the right represents glare. The lower plots show how changing the SVM cutoff affects precision and recall.
 
-Seed 14 generates 50 training frames followed by 24 test frames. The script prints AP and regenerates the figure. Minor numerical differences are possible across libraries.
+Only the classical detector was evaluated. Clinical performance and CNN and transformer comparisons remain unmeasured.
 
-| Step | Design | What to watch |
-|---|---|---|
-| Sample | Target crops, background, partial targets and glare | Easy negatives can inflate apparent performance |
-| Describe | Resize to 32 square pixels, combine HOG and an eight-neighbor LBP histogram | Fine boundaries can blur |
-| Search | Linear SVM, 20 and 36 pixel windows, stride 6 | A small offset hurts tiny boxes most |
-| Filter | Greedy NMS at 0.40 | Neighbors compete |
-| Score | Match each reference once per frame at IoU >= 0.50 | Duplicate predictions count as false positives |
-
-The lower left graph sweeps ranked detections. Recall uses all 48 references, including misses. AP sums precision weighted by recall gains. The lower right graph shows how the operating point changes. SVM margins are uncalibrated scores.
-
-## Benchmark scope
-
-Only the classical baseline was run. No annotated clinical dataset was supplied. CNN and transformer training, loss curves, three-way overlays, COCO mAP, small-object AP, false positives per image and timed FPS remain unmeasured. For a fair extension, split by patient, tune on validation frames and time all methods on identical hardware including preprocessing.
-
-## Three design decisions
+## Assessment Questions
 
 <details><summary>Why can NMS erase a real neighbor?</summary>
 
@@ -65,3 +53,9 @@ An image pyramid repeats feature extraction across resized inputs. Work grows wi
 On validation data, choose the highest sensitivity that meets a predefined false-alarm budget per frame. Check tiny targets and glare-heavy frames separately. Mine difficult glare negatives and tune focal loss weighting to reduce the influence of easy backgrounds. CIoU penalizes poor overlap, center displacement and aspect mismatch. It improves localization supervision but does not set the alarm threshold. Freeze the cutoff before independent evaluation.
 
 </details>
+
+## Lab Files
+
+- [Colab notebook](Lab14_Ulcer_Detection.ipynb)
+- [Python experiment](benchmark.py)
+- [Offline NMS simulator](explore.html) — download and open in a browser
